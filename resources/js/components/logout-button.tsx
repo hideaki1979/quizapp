@@ -12,9 +12,9 @@ export function LogoutButton() {
                 onClick={() => router.flushAll()}
                 data-test="logout-button"
             >
-                <LogOut className='size-4' />
+                <LogOut className="size-4" />
                 ログアウト
             </Link>
         </Button>
-    )
+    );
 }
