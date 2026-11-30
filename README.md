@@ -104,17 +104,20 @@ sail artisan tinker
 sail pest                        # 全テスト
 sail pest --filter=CategoryStore # 絞り込み実行
 
-# 静的解析・整形（CI と同じチェック）
+# 整形・Lint（CI の lint.yml と同じコマンド）
 sail composer lint         # Pint（PHP 整形）
-sail composer lint:check   # Pint（差分チェックのみ）
 sail npm run lint          # ESLint（--fix あり）
 sail npm run format        # Prettier
+
+# ローカルのみのチェック（CI では実行されない）
+sail composer lint:check   # Pint（差分チェックのみ）
 sail npm run types:check   # tsc --noEmit
+sail composer ci:check     # ESLint・Prettier チェック → types:check → composer test を一括実行
 ```
 
 CI（GitHub Actions）では以下が走る。PR を出す前にローカルで通しておくこと。
 
-- `.github/workflows/lint.yml` — Pint / Prettier / ESLint
+- `.github/workflows/lint.yml` — Pint / Prettier / ESLint を修正モードで実行（自動修正できない ESLint エラーのみ失敗）。型チェックは含まれない
 - `.github/workflows/tests.yml` — PHP 8.4・8.5 マトリクスで `pest`（MySQL サービス使用）
 
 ---
@@ -173,7 +176,7 @@ users（管理者）
 
 ## ルーティング
 
-### 管理（`/admin` プレフィックス・`auth` ミドルウェア）
+### 管理（`/admin` プレフィックス・`auth` および `verified` ミドルウェア）
 
 | メソッド | URL | 画面 | 状態 |
 | --- | --- | --- | --- |

@@ -42,7 +42,7 @@ export default function CategoriesCreate() {
                                     id="description"
                                     name="description"
                                     required
-                                    rows={5}
+                                    className="min-h-32"
                                     maxLength={1000}
                                     placeholder="このカテゴリーの説明を入力してください。"
                                     aria-invalid={!!errors.description}
