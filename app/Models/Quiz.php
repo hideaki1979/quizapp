@@ -38,7 +38,7 @@ class Quiz extends Model
             ->values();
 
         $selectedIds = collect($selectedOptionIds)
-            ->map(fn($id) => (int) $id)
+            ->map(fn ($id) => (int) $id)
             ->unique()
             ->sort()
             ->values();

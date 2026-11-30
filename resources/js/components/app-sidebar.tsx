@@ -44,7 +44,11 @@ export function AppSidebar() {
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
-                            <Link href={categoriesIndex()} prefetch className='flex items-center space-x-2'>
+                            <Link
+                                href={categoriesIndex()}
+                                prefetch
+                                className="flex items-center space-x-2"
+                            >
                                 <AppLogo />
                             </Link>
                         </SidebarMenuButton>
